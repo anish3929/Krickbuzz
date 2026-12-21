@@ -1,0 +1,72 @@
+name: Checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - run: npm ci
+        working-directory: backend
+      - run: npm test -- --runInBand
+        working-directory: backend
+        env:
+          TEST_REDIS_URL: redis://127.0.0.1:6379
+      - run: npm audit --audit-level=moderate
+        working-directory: backend
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run lint
+        working-directory: frontend
+      - run: npm test
+        working-directory: frontend
+      - run: npm run test:proxy
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run test:e2e
+        working-directory: frontend
+      - run: npm audit --audit-level=moderate
+        working-directory: frontend
+      - run: docker compose --profile cluster config --quiet
+        env:
+          JWT_SECRET: ci-only-placeholder-never-use-for-a-deployment
+      - name: Boot the development stack and check the proxy
+        env:
+          JWT_SECRET: ci-only-placeholder-never-use-for-a-deployment
+        run: |
+          docker compose --profile cluster up --build --wait --wait-timeout 120
+          node backend/load/compose-smoke.js
+          docker compose --profile cluster down -v
+      - name: Boot the multi-stage frontend and check the proxy
+        env:
+          JWT_SECRET: ci-only-placeholder-never-use-for-a-deployment
+          FRONTEND_TARGET: production
+        run: |
+          docker compose up --build --wait --wait-timeout 120
+          node backend/load/compose-smoke.js
+          set -o pipefail
+          node backend/load/evaluator.js http://127.0.0.1:5173 | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        run: docker compose --profile cluster down -v
+        env:
+          JWT_SECRET: ci-only-placeholder-never-use-for-a-deployment

@@ -1,0 +1,75 @@
+x-backend: &backend
+  build:
+    context: ./backend
+  environment: &environment
+    NODE_ENV: ${NODE_ENV:-development}
+    JWT_SECRET: ${JWT_SECRET:?Set a random JWT_SECRET of at least 32 bytes}
+    FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173,http://127.0.0.1:5173}
+    REDIS_URL: redis://redis:6379
+    REDIS_CHANNEL: ${REDIS_CHANNEL:-krikbuzz:live:v1}
+    TRUST_PROXY_HOPS: "1"
+    GROQ_API_KEY: ${GROQ_API_KEY:-}
+    GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+    GROQ_FREE_TIER: ${GROQ_FREE_TIER:-false}
+    LLM_INPUT_USD_PER_MILLION: ${LLM_INPUT_USD_PER_MILLION:-}
+    LLM_OUTPUT_USD_PER_MILLION: ${LLM_OUTPUT_USD_PER_MILLION:-}
+    LLM_DAILY_ALERT_USD: ${LLM_DAILY_ALERT_USD:-}
+    SENTRY_DSN: ${SENTRY_DSN:-}
+    VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+    VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+    VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+    BACKUP_INTERVAL_HOURS: ${BACKUP_INTERVAL_HOURS:-24}
+    BACKUP_RETENTION: ${BACKUP_RETENTION:-14}
+  volumes:
+    - data:/data
+    - backups:/backups
+  restart: unless-stopped
+  depends_on:
+    redis:
+      condition: service_healthy
+
+services:
+  backend:
+    <<: *backend
+  frontend:
+    build:
+      context: ./frontend
+      target: ${FRONTEND_TARGET:-development}
+      args:
+        VITE_SENTRY_DSN: ${VITE_SENTRY_DSN:-}
+    environment:
+      API_TARGET: http://backend:3000
+      BACKEND_HOST: backend:3000
+      WS_ORIGINS: ${WS_ORIGINS:-ws://localhost:5173 ws://127.0.0.1:5173}
+      SENTRY_BROWSER_ORIGIN: ${SENTRY_BROWSER_ORIGIN:-}
+    volumes:
+      - ./frontend/src:/app/src:ro
+      - ./frontend/public:/app/public:ro
+      - ./frontend/index.html:/app/index.html:ro
+    ports:
+      - "127.0.0.1:${WEB_PORT:-5173}:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+  replica:
+    <<: *backend
+    profiles: ["cluster"]
+    environment:
+      <<: *environment
+      SIMULATOR_ENABLED: "false"
+    depends_on:
+      backend:
+        condition: service_healthy
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  data:
+  backups:

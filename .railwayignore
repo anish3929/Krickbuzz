@@ -1,0 +1,12 @@
+**/.env*
+**/*.db*
+**/*.sqlite*
+**/node_modules/
+**/.tools/
+**/backups/
+**/dist/
+**/test-results/
+**/playwright-report/
+.git/
+.railway/
+nul

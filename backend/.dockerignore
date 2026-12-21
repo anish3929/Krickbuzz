@@ -1,0 +1,12 @@
+node_modules
+.tools
+.env*
+*.db*
+*.sqlite*
+*.log
+backups
+load
+*.test.js
+test.js
+validate-openapi.js
+.git
