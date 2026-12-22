@@ -1,0 +1,55 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "seed:mock": "node mock-data.js",
+    "backup": "node backup.js backup",
+    "restore": "node backup.js restore",
+    "test:load": "node load/run.js",
+    "test:evaluator": "node load/evaluator.js",
+    "test:load:http": "node load/run.js --http",
+    "test:load:rate": "node load/run.js --rate",
+    "test:load:all": "npm run test:load:http && npm run test:load:rate && npm run test:load",
+    "test": "node validate-openapi.js && jest"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coveragePathIgnorePatterns": [
+      "/node_modules/"
+    ]
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@sentry/node": "^11.29.0",
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "groq-sdk": "^1.6.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "rate-limit-redis": "^6.0.2",
+    "redis": "^6.4.0",
+    "web-push": "^4.0.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "^13.1.0",
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
+  },
+  "overrides": {
+    "glob@>=9 <14.0.6": "^14.0.6",
+    "minimatch@>=7 <11.0.8": "^11.0.8"
+  }
+}
