@@ -1,6 +1,6 @@
 # Krikbuzz Live
 
-[Contributing](CONTRIBUTING.md) · [Deployment and evaluator checks](DEPLOYMENT.md) · [API reference](API.md) · [Security](SECURITY.md)
+[Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Deployment and evaluator checks](DEPLOYMENT.md) · [API reference](API.md) · [Security](SECURITY.md)
 
 A mobile-first cricket match centre with ball-by-ball scores, predictions, chat, and grounded match answers. The demo starts automatically and produces a delivery every three seconds. Log in or create a fan account to enter the match centre. The live feed's read endpoints remain public for API clients.
 
@@ -17,6 +17,43 @@ Run `npm start` in `backend` and `npm run dev` in `frontend`. Open [the local ma
 Local development seeds two completed fictional matches with deliveries, sample chat, and prediction rankings. Set `SEED_MOCK_MATCHES=false` to opt out. Run `npm run seed:mock` in `backend` to seed manually. The simulator worker fills in their innings highlights. Select either sample match from the match picker after signing in. The seed is safe to rerun and keeps the live demo and existing accounts.
 
 For operator access, sign up normally, then use SQLite locally to set that specific account's role to `admin`. The demo does not require an admin to start. The admin endpoint is an idempotent start operation.
+
+## Test Logins & Roles
+
+No hardcoded credentials are committed to the repository. To test either role:
+
+- **Fan account:** Click **Sign up** in the UI (or `POST /api/auth/signup`) with any email and a password meeting the policy (8+ chars, upper + lower + digit + symbol). New accounts always default to `role = 'fan'`.
+- **Admin account (local/self-hosted):** Sign up first, then promote that account directly in SQLite:
+  ```sql
+  UPDATE users SET role = 'admin' WHERE email = 'your@email.com';
+  ```
+  Log in again to receive an admin-scoped token for `POST /api/matches`, `POST /api/matches/:id/balls`, `POST /api/matches/:id/simulate`, `POST /api/matches/:id/simulate/stop`, and `GET /api/admin/llm-usage`.
+
+## Feature Status
+
+| Requirement | Status | Notes |
+| --- | --- | --- |
+| **M1** Auth & roles | Done | JWT + bcrypt, refresh cookie rotation, account lockout, password reset, server-side `fan`/`admin` |
+| **M2** Live feed & data model | Done | Sequenced deliveries, legal-ball overs/run rate, pagination (`?before=`), custom matches & manual ball entry |
+| **M3** Realtime | Done | WebSocket fan-out (<1s verified at 50 clients) + `?since=<seq>` replay + HTTP fallback |
+| **M4** Predictions & leaderboard | Done | Over-start lock, DB uniqueness constraint, 10/3 scoring, live leaderboard |
+| **M5** Fan chat | Done | Realtime WS chat, 5/10s rate limit, Groq moderation (`422` on abuse, `503` fail-closed in prod) |
+| **M6** AI commentary & Ask | Done | Non-blocking grounded commentary (`groq`/`groq-cache`/`local-bigram`/`stored`), SQLite-backed Ask with refusal guardrails |
+| **M7** Product quality | Done | Responsive mobile UI, `ErrorBoundary`, loading/empty/error states, ARIA/keyboard, OpenAPI contract test |
+| **G1** Redis pub/sub scaling | Done | Wired to Railway Redis (`redis: "ok"`); 2-process cluster verified in `docker-compose --profile cluster` |
+| **G2** AI innings summary | Done | 3 highlights per innings via Groq fact-ID selection with `local-mmr` fallback |
+| **Bonus** Wicket push, PWA, Voice Ask | Done | Web Push (FCM/WNS/APNs/Mozilla) + test receipt, offline scorecard SW, Web Speech `Speak question` with typed fallback |
+
+## AI Usage Log
+
+This project uses AI in two places — runtime product features and engineering assistance:
+
+- **Runtime AI (`groq-sdk`, model `openai/gpt-oss-120b`):**
+  - *Commentary:* Picks validated phrasing templates from ball facts only; server binds player names and numbers locally (`groq`, `groq-cache`), with `local-bigram` and `stored` fallbacks.
+  - *Ask the match:* Deterministic SQLite stat computation (`backend/ask-stats.js`, `backend/game.js`); refuses questions not answerable from match data.
+  - *Chat moderation:* Classifies messages before persistence (`422` block, `503` fail-closed in production).
+  - *Innings summaries:* Selects 3 verified fact IDs per completed innings, with `local-mmr` fallback.
+- **Development assistance:** AI coding assistants were used to help review requirements, debug Web Push provider allowlists and empty-innings edge cases, expand contract/unit tests, verify the live Railway deployment, and draft documentation (`ARCHITECTURE.md`, `DEPLOYMENT.md`). Every change was verified against automated test suites and live endpoint checks before committing.
 
 ## API
 
