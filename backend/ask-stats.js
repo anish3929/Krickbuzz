@@ -43,7 +43,9 @@ function askStats(card, query, requested) {
     return prefix + total(rows.filter(b => b.over >= completed - 5 && b.over < completed)) + ' runs in the last five completed overs.';
   }
   if (/^which over (?:was|is) (?:the )?most expensive$/.test(query)) {
-    const overs = Object.groupBy(balls(), b => b.over);
+    const rows = balls();
+    if (!rows.length) return null;
+    const overs = Object.groupBy(rows, b => b.over);
     const best = Math.max(...Object.values(overs).map(total));
     const numbers = Object.keys(overs).filter(k => total(overs[k]) === best).map(k => +k + 1);
     return prefix + 'most expensive ' + (numbers.length === 1 ? 'over ' : 'overs ') + numbers.join(' and ') + ' with ' + best + ' runs.';
