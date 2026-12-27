@@ -1,0 +1,656 @@
+[
+  {
+    "site": "https://app-production-7bdbed3d.up.railway.app",
+    "clients": 50,
+    "reconnected": 5,
+    "replayed": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "firstLiveSeq": 61366,
+    "lastLiveSeq": 61369,
+    "liveDeliveries": 240,
+    "clockOffsetRangeMs": [
+      -174,
+      89
+    ],
+    "maxDeliveryMs": 632,
+    "maxDispatchMs": 1,
+    "dependencies": {
+      "database": "ok",
+      "redis": "ok",
+      "llm": "ok"
+    },
+    "perBall": [
+      {
+        "seq": 61366,
+        "clients": 50,
+        "maxMs": 632,
+        "minMs": 300,
+        "medianMs": 336,
+        "p95Ms": 385,
+        "late": 0
+      },
+      {
+        "seq": 61367,
+        "clients": 45,
+        "maxMs": 470,
+        "minMs": 302,
+        "medianMs": 309,
+        "p95Ms": 469,
+        "late": 0
+      },
+      {
+        "seq": 61368,
+        "clients": 45,
+        "maxMs": 351,
+        "minMs": 265,
+        "medianMs": 306,
+        "p95Ms": 350,
+        "late": 0
+      },
+      {
+        "seq": 61369,
+        "clients": 50,
+        "maxMs": 362,
+        "minMs": 263,
+        "medianMs": 318,
+        "p95Ms": 359,
+        "late": 0
+      },
+      {
+        "seq": 61370,
+        "clients": 50,
+        "maxMs": 371,
+        "minMs": 267,
+        "medianMs": 324,
+        "p95Ms": 371,
+        "late": 0
+      }
+    ],
+    "code": 0,
+    "cycles": 8,
+    "error": ""
+  },
+  {
+    "site": "https://app-production-7bdbed3d.up.railway.app",
+    "clients": 50,
+    "reconnected": 5,
+    "replayed": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "firstLiveSeq": 61374,
+    "lastLiveSeq": 61377,
+    "liveDeliveries": 288,
+    "clockOffsetRangeMs": [
+      -171,
+      91
+    ],
+    "maxDeliveryMs": 752,
+    "maxDispatchMs": 1,
+    "dependencies": {
+      "database": "ok",
+      "redis": "ok",
+      "llm": "ok"
+    },
+    "perBall": [
+      {
+        "seq": 61373,
+        "clients": 48,
+        "maxMs": 468,
+        "minMs": 313,
+        "medianMs": 355,
+        "p95Ms": 363,
+        "late": 0
+      },
+      {
+        "seq": 61374,
+        "clients": 50,
+        "maxMs": 387,
+        "minMs": 271,
+        "medianMs": 334,
+        "p95Ms": 369,
+        "late": 0
+      },
+      {
+        "seq": 61375,
+        "clients": 45,
+        "maxMs": 367,
+        "minMs": 266,
+        "medianMs": 360,
+        "p95Ms": 367,
+        "late": 0
+      },
+      {
+        "seq": 61376,
+        "clients": 45,
+        "maxMs": 528,
+        "minMs": 269,
+        "medianMs": 356,
+        "p95Ms": 361,
+        "late": 0
+      },
+      {
+        "seq": 61377,
+        "clients": 50,
+        "maxMs": 752,
+        "minMs": 269,
+        "medianMs": 477,
+        "p95Ms": 532,
+        "late": 0
+      },
+      {
+        "seq": 61378,
+        "clients": 50,
+        "maxMs": 373,
+        "minMs": 290,
+        "medianMs": 342,
+        "p95Ms": 372,
+        "late": 0
+      }
+    ],
+    "code": 0,
+    "cycles": 8,
+    "error": ""
+  },
+  {
+    "site": "https://app-production-7bdbed3d.up.railway.app",
+    "clients": 50,
+    "reconnected": 5,
+    "replayed": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "firstLiveSeq": 61382,
+    "lastLiveSeq": 61385,
+    "liveDeliveries": 240,
+    "clockOffsetRangeMs": [
+      -176,
+      91
+    ],
+    "maxDeliveryMs": 1807,
+    "maxDispatchMs": 1,
+    "dependencies": {
+      "database": "ok",
+      "redis": "ok",
+      "llm": "ok"
+    },
+    "perBall": [
+      {
+        "seq": 61382,
+        "clients": 50,
+        "maxMs": 976,
+        "minMs": 418,
+        "medianMs": 422,
+        "p95Ms": 442,
+        "late": 0
+      },
+      {
+        "seq": 61383,
+        "clients": 45,
+        "maxMs": 505,
+        "minMs": 264,
+        "medianMs": 337,
+        "p95Ms": 505,
+        "late": 0
+      },
+      {
+        "seq": 61384,
+        "clients": 45,
+        "maxMs": 535,
+        "minMs": 264,
+        "medianMs": 311,
+        "p95Ms": 438,
+        "late": 0
+      },
+      {
+        "seq": 61385,
+        "clients": 50,
+        "maxMs": 1807,
+        "minMs": 618,
+        "medianMs": 897,
+        "p95Ms": 1794,
+        "late": 7
+      },
+      {
+        "seq": 61386,
+        "clients": 50,
+        "maxMs": 463,
+        "minMs": 383,
+        "medianMs": 448,
+        "p95Ms": 462,
+        "late": 0
+      }
+    ],
+    "code": 1,
+    "cycles": 6,
+    "error": "At least one live delivery took one second or more"
+  },
+  {
+    "site": "https://app-production-7bdbed3d.up.railway.app",
+    "clients": 50,
+    "reconnected": 5,
+    "replayed": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "firstLiveSeq": 61390,
+    "lastLiveSeq": 61394,
+    "liveDeliveries": 275,
+    "clockOffsetRangeMs": [
+      -172,
+      89
+    ],
+    "maxDeliveryMs": 569,
+    "maxDispatchMs": 2,
+    "dependencies": {
+      "database": "ok",
+      "redis": "ok",
+      "llm": "ok"
+    },
+    "perBall": [
+      {
+        "seq": 61389,
+        "clients": 40,
+        "maxMs": 436,
+        "minMs": 268,
+        "medianMs": 311,
+        "p95Ms": 343,
+        "late": 0
+      },
+      {
+        "seq": 61390,
+        "clients": 50,
+        "maxMs": 397,
+        "minMs": 266,
+        "medianMs": 335,
+        "p95Ms": 359,
+        "late": 0
+      },
+      {
+        "seq": 61391,
+        "clients": 45,
+        "maxMs": 350,
+        "minMs": 264,
+        "medianMs": 319,
+        "p95Ms": 347,
+        "late": 0
+      },
+      {
+        "seq": 61392,
+        "clients": 45,
+        "maxMs": 569,
+        "minMs": 401,
+        "medianMs": 567,
+        "p95Ms": 569,
+        "late": 0
+      },
+      {
+        "seq": 61393,
+        "clients": 45,
+        "maxMs": 566,
+        "minMs": 282,
+        "medianMs": 308,
+        "p95Ms": 349,
+        "late": 0
+      },
+      {
+        "seq": 61394,
+        "clients": 50,
+        "maxMs": 362,
+        "minMs": 263,
+        "medianMs": 313,
+        "p95Ms": 356,
+        "late": 0
+      }
+    ],
+    "code": 0,
+    "cycles": 8,
+    "error": ""
+  },
+  {
+    "site": "https://app-production-7bdbed3d.up.railway.app",
+    "clients": 50,
+    "reconnected": 5,
+    "replayed": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "firstLiveSeq": 61398,
+    "lastLiveSeq": 61401,
+    "liveDeliveries": 288,
+    "clockOffsetRangeMs": [
+      -172,
+      89
+    ],
+    "maxDeliveryMs": 1070,
+    "maxDispatchMs": 1,
+    "dependencies": {
+      "database": "ok",
+      "redis": "ok",
+      "llm": "ok"
+    },
+    "perBall": [
+      {
+        "seq": 61397,
+        "clients": 48,
+        "maxMs": 367,
+        "minMs": 263,
+        "medianMs": 314,
+        "p95Ms": 357,
+        "late": 0
+      },
+      {
+        "seq": 61398,
+        "clients": 50,
+        "maxMs": 888,
+        "minMs": 343,
+        "medianMs": 345,
+        "p95Ms": 427,
+        "late": 0
+      },
+      {
+        "seq": 61399,
+        "clients": 45,
+        "maxMs": 352,
+        "minMs": 322,
+        "medianMs": 326,
+        "p95Ms": 346,
+        "late": 0
+      },
+      {
+        "seq": 61400,
+        "clients": 45,
+        "maxMs": 350,
+        "minMs": 262,
+        "medianMs": 304,
+        "p95Ms": 349,
+        "late": 0
+      },
+      {
+        "seq": 61401,
+        "clients": 50,
+        "maxMs": 1070,
+        "minMs": 279,
+        "medianMs": 313,
+        "p95Ms": 363,
+        "late": 1
+      },
+      {
+        "seq": 61402,
+        "clients": 50,
+        "maxMs": 545,
+        "minMs": 265,
+        "medianMs": 354,
+        "p95Ms": 520,
+        "late": 0
+      }
+    ],
+    "code": 1,
+    "cycles": 8,
+    "error": "At least one live delivery took one second or more"
+  },
+  {
+    "site": "https://app-production-7bdbed3d.up.railway.app",
+    "clients": 55,
+    "reconnected": 5,
+    "replayed": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "firstLiveSeq": 61406,
+    "lastLiveSeq": 61427,
+    "liveDeliveries": 1309,
+    "clockOffsetRangeMs": [
+      -169,
+      90
+    ],
+    "maxDeliveryMs": 2335,
+    "maxDispatchMs": 34,
+    "dependencies": {
+      "database": "ok",
+      "redis": "ok",
+      "llm": "ok"
+    },
+    "perBall": [
+      {
+        "seq": 61405,
+        "clients": 54,
+        "maxMs": 367,
+        "minMs": 265,
+        "medianMs": 309,
+        "p95Ms": 359,
+        "late": 0
+      },
+      {
+        "seq": 61406,
+        "clients": 55,
+        "maxMs": 370,
+        "minMs": 263,
+        "medianMs": 304,
+        "p95Ms": 357,
+        "late": 0
+      },
+      {
+        "seq": 61407,
+        "clients": 50,
+        "maxMs": 361,
+        "minMs": 261,
+        "medianMs": 312,
+        "p95Ms": 359,
+        "late": 0
+      },
+      {
+        "seq": 61408,
+        "clients": 50,
+        "maxMs": 787,
+        "minMs": 287,
+        "medianMs": 497,
+        "p95Ms": 509,
+        "late": 0
+      },
+      {
+        "seq": 61409,
+        "clients": 55,
+        "maxMs": 653,
+        "minMs": 294,
+        "medianMs": 365,
+        "p95Ms": 396,
+        "late": 0
+      },
+      {
+        "seq": 61410,
+        "clients": 55,
+        "maxMs": 870,
+        "minMs": 468,
+        "medianMs": 490,
+        "p95Ms": 863,
+        "late": 0
+      },
+      {
+        "seq": 61411,
+        "clients": 55,
+        "maxMs": 361,
+        "minMs": 337,
+        "medianMs": 339,
+        "p95Ms": 359,
+        "late": 0
+      },
+      {
+        "seq": 61412,
+        "clients": 55,
+        "maxMs": 651,
+        "minMs": 262,
+        "medianMs": 308,
+        "p95Ms": 361,
+        "late": 0
+      },
+      {
+        "seq": 61413,
+        "clients": 55,
+        "maxMs": 671,
+        "minMs": 263,
+        "medianMs": 305,
+        "p95Ms": 358,
+        "late": 0
+      },
+      {
+        "seq": 61414,
+        "clients": 55,
+        "maxMs": 362,
+        "minMs": 259,
+        "medianMs": 304,
+        "p95Ms": 358,
+        "late": 0
+      },
+      {
+        "seq": 61415,
+        "clients": 55,
+        "maxMs": 364,
+        "minMs": 261,
+        "medianMs": 307,
+        "p95Ms": 359,
+        "late": 0
+      },
+      {
+        "seq": 61416,
+        "clients": 55,
+        "maxMs": 360,
+        "minMs": 267,
+        "medianMs": 303,
+        "p95Ms": 356,
+        "late": 0
+      },
+      {
+        "seq": 61417,
+        "clients": 55,
+        "maxMs": 657,
+        "minMs": 262,
+        "medianMs": 344,
+        "p95Ms": 364,
+        "late": 0
+      },
+      {
+        "seq": 61418,
+        "clients": 55,
+        "maxMs": 362,
+        "minMs": 264,
+        "medianMs": 312,
+        "p95Ms": 357,
+        "late": 0
+      },
+      {
+        "seq": 61419,
+        "clients": 55,
+        "maxMs": 365,
+        "minMs": 269,
+        "medianMs": 304,
+        "p95Ms": 359,
+        "late": 0
+      },
+      {
+        "seq": 61420,
+        "clients": 55,
+        "maxMs": 359,
+        "minMs": 260,
+        "medianMs": 304,
+        "p95Ms": 357,
+        "late": 0
+      },
+      {
+        "seq": 61421,
+        "clients": 55,
+        "maxMs": 691,
+        "minMs": 262,
+        "medianMs": 308,
+        "p95Ms": 359,
+        "late": 0
+      },
+      {
+        "seq": 61422,
+        "clients": 55,
+        "maxMs": 359,
+        "minMs": 260,
+        "medianMs": 303,
+        "p95Ms": 357,
+        "late": 0
+      },
+      {
+        "seq": 61423,
+        "clients": 55,
+        "maxMs": 370,
+        "minMs": 261,
+        "medianMs": 307,
+        "p95Ms": 359,
+        "late": 0
+      },
+      {
+        "seq": 61424,
+        "clients": 55,
+        "maxMs": 361,
+        "minMs": 260,
+        "medianMs": 304,
+        "p95Ms": 361,
+        "late": 0
+      },
+      {
+        "seq": 61425,
+        "clients": 55,
+        "maxMs": 2335,
+        "minMs": 264,
+        "medianMs": 323,
+        "p95Ms": 688,
+        "late": 1
+      },
+      {
+        "seq": 61426,
+        "clients": 55,
+        "maxMs": 722,
+        "minMs": 262,
+        "medianMs": 309,
+        "p95Ms": 572,
+        "late": 0
+      },
+      {
+        "seq": 61427,
+        "clients": 55,
+        "maxMs": 505,
+        "minMs": 261,
+        "medianMs": 310,
+        "p95Ms": 498,
+        "late": 0
+      },
+      {
+        "seq": 61428,
+        "clients": 55,
+        "maxMs": 389,
+        "minMs": 262,
+        "medianMs": 314,
+        "p95Ms": 361,
+        "late": 0
+      }
+    ],
+    "code": 1,
+    "cycles": 24,
+    "error": "At least one live delivery took one second or more"
+  }
+]
